@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local dev uses SQLite for zero-setup. For Vercel deploy, change provider to
+// "postgresql" and set url = env("POSTGRES_PRISMA_URL"), directUrl = env("POSTGRES_URL_NON_POOLING").
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id         String     @id @default(cuid())
+  createdAt  DateTime   @default(now())
+  category   String
+  difficulty String
+  jdText     String?
+  jdUrl      String?
+  questions  Question[]
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  prompt      String
+  // JSON-encoded string[] of choices, or null
+  choices     String?
+  userAnswer  String?
+  selectedIdx Int?
+  // JSON-encoded Feedback object, or null
+  feedback    String?
+  createdAt   DateTime @default(now())
+
+  @@index([sessionId])
+}

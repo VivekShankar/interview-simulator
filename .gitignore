@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+*.log
+.DS_Store
+
+# Local SQLite DB (dev only — production uses Postgres)
+prisma/*.db
+prisma/*.db-journal
